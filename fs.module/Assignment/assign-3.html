@@ -1,0 +1,242 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Activity Monitoring System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 700px;
+            max-width: 90%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .login-box,
+        .dashboard {
+            margin-top: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 18px;
+            margin: 8px 5px 8px 0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .login-btn {
+            width: 100%;
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .assignment-btn {
+            background-color: #16a34a;
+            color: white;
+        }
+
+        .logout-btn {
+            background-color: #f59e0b;
+            color: white;
+        }
+
+        .exit-btn {
+            background-color: #dc2626;
+            color: white;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #eef2ff;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .activity {
+            margin-top: 25px;
+        }
+
+        .activity ul {
+            padding-left: 20px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Activity Monitoring System</h1>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="login-box">
+
+        <h2>Student Login</h2>
+
+        <input type="text" id="studentName" placeholder="Enter Student Name">
+
+        <input type="text" id="rollNo" placeholder="Enter Roll Number">
+
+        <button class="login-btn" onclick="loginStudent()">
+            Login
+        </button>
+
+    </div>
+
+
+    <!-- Dashboard Section -->
+    <div id="dashboard" class="dashboard hidden">
+
+        <h2>Welcome, <span id="displayName"></span></h2>
+
+        <button class="assignment-btn" onclick="submitAssignment()">
+            Assignment
+        </button>
+
+        <button class="logout-btn" onclick="logoutStudent()">
+            Logout
+        </button>
+
+        <button class="exit-btn" onclick="exitApplication()">
+            Exit
+        </button>
+
+
+        <!-- Current Status -->
+        <div class="status" id="status">
+            Please select an activity.
+        </div>
+
+
+        <!-- Activity Log -->
+        <div class="activity">
+
+            <h3>Activity Log</h3>
+
+            <ul id="activityLog"></ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function loginStudent() {
+
+        let name = document.getElementById("studentName").value;
+        let roll = document.getElementById("rollNo").value;
+
+        if (name === "" || roll === "") {
+            alert("Please enter Name and Roll Number.");
+            return;
+        }
+
+        document.getElementById("displayName").innerText = name;
+
+        document.getElementById("loginSection").classList.add("hidden");
+
+        document.getElementById("dashboard").classList.remove("hidden");
+
+        document.getElementById("status").innerText =
+            "Student logged successfully";
+
+        addActivity("LOGIN - Student logged successfully");
+    }
+
+
+    function submitAssignment() {
+
+        document.getElementById("status").innerText =
+            "Assignment submitted";
+
+        addActivity("ASSIGNMENT - Assignment submitted");
+
+    }
+
+
+    function logoutStudent() {
+
+        document.getElementById("status").innerText =
+            "Student logged out";
+
+        addActivity("LOGOUT - Student logged out");
+
+        document.getElementById("dashboard").classList.add("hidden");
+
+        document.getElementById("loginSection").classList.remove("hidden");
+
+    }
+
+
+    function exitApplication() {
+
+        document.getElementById("status").innerText =
+            "Exiting application";
+
+        addActivity("EXIT - Exiting application");
+
+        alert("Exiting application...");
+
+        document.getElementById("dashboard").classList.add("hidden");
+
+        document.getElementById("loginSection").classList.remove("hidden");
+
+    }
+
+
+    function addActivity(message) {
+
+        let list = document.getElementById("activityLog");
+
+        let item = document.createElement("li");
+
+        let time = new Date().toLocaleTimeString();
+
+        item.innerText = message + " | " + time;
+
+        list.appendChild(item);
+
+    }
+
+</script>
+
+</body>
+</html>
+```
